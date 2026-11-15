@@ -1,0 +1,27 @@
+{
+  "model_id": "bergstrom-bayesNB",
+  "model_version": "1.0.0",
+  "reference_date": "2026-11-15",
+  "cutoff": "2026-11-08",
+  "sampler": {
+    "chains": 4,
+    "warmup": 1000,
+    "samples": 1000,
+    "seed": 20261111
+  },
+  "data_release_commit": "8f5f83241fe5ec4088f1fb0c1c2a1d651733b260",
+  "inputs": [
+    {
+      "path": "data/history/history-through-2026-05-10.csv",
+      "sha256": "f43f3ce167ce1f07e6fbc500283fe72784dcc147d079877f3f3a87924a2dadad"
+    },
+    {
+      "path": "data/hub-live/target-data/time-series.csv",
+      "sha256": "397f2738befaf597e40fc9b13e3488e2f29aafa70420b4c9c52d91dea20b72b1"
+    }
+  ],
+  "forecast": {
+    "path": "model-output/bergstrom-bayesNB/2026-11-15-bergstrom-bayesNB.csv",
+    "sha256": "4d8adcbc481de91f8d76094b1e4cedf4c0b67df5474e0d2faf760b08732a8211"
+  }
+}

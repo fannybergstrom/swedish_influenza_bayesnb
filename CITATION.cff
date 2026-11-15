@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the model."
+type: software
+title: Bayesian seasonal negative-binomial autoregression for influenza forecasting
+version: 1.0.0
+license: GPL-3.0
+authors:
+  - family-names: Bergström
+    given-names: Fanny

@@ -1,0 +1,40 @@
+{
+  "repository": "philipgerlee/swedish_forecasting_hub",
+  "commit": "8f5f83241fe5ec4088f1fb0c1c2a1d651733b260",
+  "retrieved_at": "2026-11-13T11:15:31Z",
+  "latest_observation": "2026-11-08",
+  "files": [
+    {
+      "path": "target-data/time-series.csv",
+      "url": "https://raw.githubusercontent.com/philipgerlee/swedish_forecasting_hub/8f5f83241fe5ec4088f1fb0c1c2a1d651733b260/target-data/time-series.csv",
+      "sha256": "7e357b78ea7a5a829be85ffb0fc4b54b90a57cf1af64bd3729314f34e75b5a3a",
+      "local_path": "data/hub-live/target-data/time-series.csv",
+      "local_sha256": "397f2738befaf597e40fc9b13e3488e2f29aafa70420b4c9c52d91dea20b72b1",
+      "normalisation": "UTF-8 text with LF line endings"
+    },
+    {
+      "path": "hub-config/admin.json",
+      "url": "https://raw.githubusercontent.com/philipgerlee/swedish_forecasting_hub/8f5f83241fe5ec4088f1fb0c1c2a1d651733b260/hub-config/admin.json",
+      "sha256": "ec5fa220d51662b8a865e50b97aee1b0bb72ae179aa94728def5217409ce1c8f",
+      "local_path": "data/hub-live/hub-config/admin.json",
+      "local_sha256": "ec5fa220d51662b8a865e50b97aee1b0bb72ae179aa94728def5217409ce1c8f",
+      "normalisation": "UTF-8 text with LF line endings"
+    },
+    {
+      "path": "hub-config/model-metadata-schema.json",
+      "url": "https://raw.githubusercontent.com/philipgerlee/swedish_forecasting_hub/8f5f83241fe5ec4088f1fb0c1c2a1d651733b260/hub-config/model-metadata-schema.json",
+      "sha256": "3b46d0ab4af3c65d6cb18302851711fa62b9c873bc86da6046f07344cd348637",
+      "local_path": "data/hub-live/hub-config/model-metadata-schema.json",
+      "local_sha256": "3b46d0ab4af3c65d6cb18302851711fa62b9c873bc86da6046f07344cd348637",
+      "normalisation": "UTF-8 text with LF line endings"
+    },
+    {
+      "path": "submission-tools/validate_submission.R",
+      "url": "https://raw.githubusercontent.com/philipgerlee/swedish_forecasting_hub/8f5f83241fe5ec4088f1fb0c1c2a1d651733b260/submission-tools/validate_submission.R",
+      "sha256": "06ea368ef17f842e6a59772efbe40508089bf0e5ab5de39842ccd39519b34600",
+      "local_path": "validation/hub/validate_submission.R",
+      "local_sha256": "06ea368ef17f842e6a59772efbe40508089bf0e5ab5de39842ccd39519b34600",
+      "normalisation": "UTF-8 text with LF line endings"
+    }
+  ]
+}

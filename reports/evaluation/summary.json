@@ -1,0 +1,37 @@
+{
+  "model_id": "bergstrom-bayesNB",
+  "version": "1.0.0",
+  "tasks": 396,
+  "overall": [
+    {
+      "location": "all",
+      "horizon": "all",
+      "n": 396,
+      "rmse": 254.53111356704815,
+      "mae": 102.78954406818181,
+      "bias": 49.976954209595959,
+      "wis": 51.364339826839824,
+      "covered50": 0.52272727272727271,
+      "covered80": 0.80303030303030321,
+      "covered95": 0.95202020202020177,
+      "width50": 180.23484848484884,
+      "width80": 348.1742424242421,
+      "width95": 548.1843434343424,
+      "median_mae": 90.520202020202021
+    }
+  ],
+  "sampling": {
+    "tasks": 396,
+    "max_rhat": 1.0064021104793299,
+    "min_bulk_ess": 3713.7300152161502,
+    "min_tail_ess": 2213.8098814947898,
+    "divergences": 0
+  },
+  "inputs": {
+    "forecasts": "7cf800393f1715d469a25e89daaed7faf69f32d6c8975d935bc1ddedd8511feb",
+    "outcomes": "c7bfce064dbb0b522b26bc4860df3ff77b22cff310e5ac18e6eb599f447041b6"
+  },
+  "scoring_source_sha256": "cdc3168af4ac3472f7684fda01905c9737523653e3a58402b559c0e5e8ceb84b",
+  "scoring_helpers_sha256": "bd92b94b7db6d9f541b3e02eb5dd1e527181fdad026886f73923b347975c8ad9",
+  "interpretation": "Retrospective 2025/26 evaluation; outcomes informed model development."
+}

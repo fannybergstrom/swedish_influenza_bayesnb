@@ -1,0 +1,196 @@
+{
+  "repository": "https://github.com/philipgerlee/swedish_forecasting_hub",
+  "snapshot_commit": "24886e666c0e594a2b83c96823c809b0c48c8fe9",
+  "live_commit": "8f5f83241fe5ec4088f1fb0c1c2a1d651733b260",
+  "history_source": "retrospective-data/2025-2026/rounds/2026-05-17.csv",
+  "files": [
+    {
+      "path": "data/history/history-through-2026-05-10.csv",
+      "sha256": "f43f3ce167ce1f07e6fbc500283fe72784dcc147d079877f3f3a87924a2dadad"
+    },
+    {
+      "path": "data/hub-live/hub-config/admin.json",
+      "sha256": "ec5fa220d51662b8a865e50b97aee1b0bb72ae179aa94728def5217409ce1c8f"
+    },
+    {
+      "path": "data/hub-live/hub-config/model-metadata-schema.json",
+      "sha256": "3b46d0ab4af3c65d6cb18302851711fa62b9c873bc86da6046f07344cd348637"
+    },
+    {
+      "path": "data/hub-live/provenance.json",
+      "sha256": "748c7c9e412e6d973ca8e42d97173e9cc0027583a2f69acb52e387f2bf9100c8"
+    },
+    {
+      "path": "data/hub-live/target-data/time-series.csv",
+      "sha256": "397f2738befaf597e40fc9b13e3488e2f29aafa70420b4c9c52d91dea20b72b1"
+    },
+    {
+      "path": "data/hub-snapshot/.snapshot-commit",
+      "sha256": "66b7c8b96b917ef757e38baa63f848f290c37c73fead75db9c5fb4b23820b949"
+    },
+    {
+      "path": "data/hub-snapshot/hub-config/admin.json",
+      "sha256": "ec5fa220d51662b8a865e50b97aee1b0bb72ae179aa94728def5217409ce1c8f"
+    },
+    {
+      "path": "data/hub-snapshot/hub-config/model-metadata-schema.json",
+      "sha256": "3b46d0ab4af3c65d6cb18302851711fa62b9c873bc86da6046f07344cd348637"
+    },
+    {
+      "path": "data/hub-snapshot/hub-config/tasks.json",
+      "sha256": "a1531bc335f7280ddfbaad06dccf9d13694d6e1ccc489e0c84d8c3ed3dcd22e6"
+    },
+    {
+      "path": "data/hub-snapshot/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "data/hub-snapshot/README.md",
+      "sha256": "04b594846c1f87843926b46866e6e16d9b005a03a5f16ba2b085776fc6484369"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/final-outcomes.csv",
+      "sha256": "c7bfce064dbb0b522b26bc4860df3ff77b22cff310e5ac18e6eb599f447041b6"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/manifest.csv",
+      "sha256": "e3ca6e30fd81dd297952f96b821d9c701a72ad4ee0a102fcb9c470926252b1a7"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2025-10-05.csv",
+      "sha256": "bba26d85690fddf69211e67cd5b68da1b4701a0c710a12783a44bdbf9de8b122"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2025-10-12.csv",
+      "sha256": "53b5c240c2893959ee4ff2888c75fd98a722625f613b8acada62d1a16ee9fa99"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2025-10-19.csv",
+      "sha256": "6307b3ff957d4aa4e496e778bcc2d5e1acaa1b4d2e5f774bba7088ceb9202a40"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2025-10-26.csv",
+      "sha256": "d387e030f9fcf7d6b3dde5387f6a169518b107495c329167ef19465a2bd044ae"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2025-11-02.csv",
+      "sha256": "6c9785536d485a09f82064965f10d21017a22bc321f4a69887749a81186e0c41"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2025-11-09.csv",
+      "sha256": "1e813fa3f57bc3a18e727070f51a28fdacfa88ef8101c7c4ddd37887d1036d36"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2025-11-16.csv",
+      "sha256": "c582a3fee659a4a084762a95772283ef8971a5028c15fb114515bab5ccfaef5a"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2025-11-23.csv",
+      "sha256": "dfc839fc5356ce0faceb062a3f2b21e35861ff1b86ce5950dc3671e557366a41"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2025-11-30.csv",
+      "sha256": "9a3856578ed0608507c6b4ef965d90d6c715a2686e990673033e3265ec58f0f5"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2025-12-07.csv",
+      "sha256": "b39c116d82a64960587c0ef720aee258bc942b4ef183495f3358a9211f0fbed9"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2025-12-14.csv",
+      "sha256": "de7ecfe85a73667d4fac1cc549d283690d314306c463a75d87c1fd22074e3fcf"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2025-12-21.csv",
+      "sha256": "fb4fb0315a80646bf93ecf8074f2feb0787baf30f1ac313bafe8fed6f1b6ae7f"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2025-12-28.csv",
+      "sha256": "8eea8f6868d480110588612157023dca43d4368ddba6c845b8f01b335c50bf83"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-01-04.csv",
+      "sha256": "510a0e3724021ceabab91ecf703cebd87fa87fb619e4e498dcdd7ffda312080b"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-01-11.csv",
+      "sha256": "f2536bacba908946e27e4571bb563cfdd9e29c18df26a72cd5041962cb52409f"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-01-18.csv",
+      "sha256": "797de7caffcb2162b84c086afa86103111b694aba869060ca7a3cf703b531279"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-01-25.csv",
+      "sha256": "0c074e799f240f12ec0144c77ae66c706591315719fc74da1c5955332660b7f1"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-02-01.csv",
+      "sha256": "79329c0d2ebb633170970ca7cf90fbdd6d2a24ef24f521bec99a6a94d12da395"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-02-08.csv",
+      "sha256": "57dafd79301e6db6d0e10bf6d08cd2a093d54209bb99d1dff6308819a7817840"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-02-15.csv",
+      "sha256": "4aa41360400955b82cc0dbe7cadd5bb8e1786961198120f70ed41b4f00606632"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-02-22.csv",
+      "sha256": "0ccd391cc8c273cdedda6179b52ce526ec2503b14bd05cf36e3107e74fb48e71"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-03-01.csv",
+      "sha256": "f63bf093eecb0f3cc8ae6b6273607de67a551623a9d85cada5f3b52859669002"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-03-08.csv",
+      "sha256": "7ae27f11a6042d072235a92abf57ddeef1e1a0f6e2ff9190fa82ce1834d60629"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-03-15.csv",
+      "sha256": "c1b96331a58ec89ade91c633ab317cf43297a53f88ba1231615792cdf1e2ead4"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-03-22.csv",
+      "sha256": "64e6f056468fcd787239dae923d0b3dc9b7e49bec5422f331918e05856133825"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-03-29.csv",
+      "sha256": "97e88a6884080f775647bcc1ff42c65beae3252b15d879b126527c1bedff4a70"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-04-05.csv",
+      "sha256": "916456b400c1db41b0267f67a7dfa77c7c2fabb714c2df524224059a4348dc9a"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-04-12.csv",
+      "sha256": "74405aac3fc9fe38d13cc33e724a94c43d61a5acc4fcf7bcc78a6d304a9b9cee"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-04-19.csv",
+      "sha256": "f470b7424ee5516f79bdaf7bf582ece79027ae689a424b378c8777568e6f5182"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-04-26.csv",
+      "sha256": "6e18dfb002dd47e65d3613120b7dd66c830ddb756168a4b6fbefb949e04b4685"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-05-03.csv",
+      "sha256": "215ac022f4d24d2b3436c5971e7bc03195b34607b8c7eaa9670b639e13d92ce8"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-05-10.csv",
+      "sha256": "4b0f934e20e2ce9db34a639f5d6cbbfd123d66edb79d6c62b798a78a2f5f9c83"
+    },
+    {
+      "path": "data/hub-snapshot/retrospective-data/2025-2026/rounds/2026-05-17.csv",
+      "sha256": "f43f3ce167ce1f07e6fbc500283fe72784dcc147d079877f3f3a87924a2dadad"
+    },
+    {
+      "path": "data/hub-snapshot/target-data/time-series.csv",
+      "sha256": "83625297a24c55f98f38c4d88b5cb75965eaa157810574e7bbfd781dd60a3f2d"
+    }
+  ]
+}

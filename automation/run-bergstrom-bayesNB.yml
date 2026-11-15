@@ -1,0 +1,109 @@
+# Install reviewed model-metadata/bergstrom-bayesNB.yml in the hub before enabling.
+# The hub operator installs this file in the HUB's .github/workflows/ directory.
+# Set hub repository variable BERGSTROM_MODEL_REPOSITORY to the actual owner/repo.
+# Set BERGSTROM_MODEL_REF to a reviewed commit SHA or protected branch.
+name: Generate bergstrom-bayesNB forecast
+
+on:
+  push:
+    branches: [main]
+    paths: ["target-data/time-series.csv"]
+  workflow_dispatch:
+
+concurrency:
+  group: bergstrom-bayesNB-forecast
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Check model repository configuration
+        env:
+          MODEL_REPOSITORY: ${{ vars.BERGSTROM_MODEL_REPOSITORY }}
+          MODEL_REF: ${{ vars.BERGSTROM_MODEL_REF }}
+        run: |
+          test -n "$MODEL_REPOSITORY" || { echo "Set BERGSTROM_MODEL_REPOSITORY to owner/repository"; exit 1; }
+          test -n "$MODEL_REF" || { echo "Set BERGSTROM_MODEL_REF to a reviewed model commit or protected branch"; exit 1; }
+      - name: Check out reviewed model
+        uses: actions/checkout@v6
+        with:
+          repository: ${{ vars.BERGSTROM_MODEL_REPOSITORY }}
+          ref: ${{ vars.BERGSTROM_MODEL_REF }}
+          path: external-model/bergstrom-bayesNB
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.2'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cmdstan
+          key: cmdstan-2.37.0-${{ runner.os }}
+      - run: Rscript external-model/bergstrom-bayesNB/R/install_dependencies.R
+      - name: Check current round
+        id: round
+        run: Rscript external-model/bergstrom-bayesNB/automation/select_round.R --hub-root . --model-id bergstrom-bayesNB
+      - name: Generate and validate forecast
+        if: steps.round.outputs.ready == 'true' && steps.round.outputs.exists != 'true'
+        env:
+          REFERENCE_DATE: ${{ steps.round.outputs.reference_date }}
+          OUTPUT: ${{ steps.round.outputs.output }}
+        run: |
+          Rscript external-model/bergstrom-bayesNB/scripts/run_bayesian.R \
+            --reference-date "$REFERENCE_DATE" --hub-root . --output-root reports/forecasts --submission-root model-output --metadata-root model-metadata
+          Rscript external-model/bergstrom-bayesNB/scripts/validate_submission.R "$OUTPUT" \
+            --metadata-root model-metadata --schema hub-config/model-metadata-schema.json --source-data target-data/time-series.csv --check-deadline
+      - name: Open or reuse forecast pull request
+        if: steps.round.outputs.ready == 'true' && steps.round.outputs.exists != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REFERENCE_DATE: ${{ steps.round.outputs.reference_date }}
+          OUTPUT: ${{ steps.round.outputs.output }}
+        run: |
+          branch="automation/bergstrom-bayesNB-${REFERENCE_DATE}"
+          if git ls-remote --exit-code --heads origin "refs/heads/$branch" > /dev/null 2>&1; then
+            echo "Branch already exists; preserving the first generated forecast."
+            git fetch origin "$branch"
+            git show "FETCH_HEAD:$OUTPUT" > "$RUNNER_TEMP/existing-forecast.csv"
+            cmp "$OUTPUT" "$RUNNER_TEMP/existing-forecast.csv" || {
+              echo "Existing branch differs from this rerun; review it before creating or changing a PR."
+              exit 1
+            }
+          else
+            git switch -c "$branch"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$OUTPUT"
+            model_commit=$(git -C external-model/bergstrom-bayesNB rev-parse HEAD)
+            hub_commit=$(git rev-parse origin/main)
+            git commit -m "Add bergstrom-bayesNB forecast for ${REFERENCE_DATE}" \
+              -m "Model-Commit: $model_commit" -m "Hub-Commit: $hub_commit"
+            git push origin "$branch"
+          fi
+          if test -z "$(gh pr list --head "$branch" --state all --json number --jq '.[].number')"; then
+            model_commit=$(git -C external-model/bergstrom-bayesNB rev-parse HEAD)
+            hub_commit=$(git rev-parse origin/main)
+            export MODEL_COMMIT="$model_commit" HUB_COMMIT="$hub_commit"
+            Rscript external-model/bergstrom-bayesNB/automation/write_pr_body.R
+            gh pr create --base main --head "$branch" \
+              --title "bergstrom-bayesNB forecast for ${REFERENCE_DATE}" \
+              --body-file "$RUNNER_TEMP/forecast-pr.md"
+          fi
+      - uses: actions/upload-artifact@v7
+        if: steps.round.outputs.ready == 'true' && steps.round.outputs.exists != 'true'
+        with:
+          name: provenance-bergstrom-bayesNB-${{ steps.round.outputs.reference_date }}
+          path: |
+            reports/forecasts/${{ steps.round.outputs.reference_date }}/diagnostics.csv
+            reports/forecasts/${{ steps.round.outputs.reference_date }}/intervals.csv
+            reports/forecasts/${{ steps.round.outputs.reference_date }}/run-specification.json
+      - name: Record waiting state
+        if: steps.round.outputs.ready != 'true'
+        run: echo "Waiting for this week's complete data release; no forecast PR opened."

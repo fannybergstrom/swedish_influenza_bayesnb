@@ -1,0 +1,354 @@
+% Mathematical model specification. Compilation instructions are in the README.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{amsmath,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem,needspace}
+\usepackage{xcolor}
+\usepackage{titlesec,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{000000}
+\definecolor{muted}{HTML}{000000}
+\hypersetup{colorlinks=true,allcolors=black,
+ pdftitle={Mathematical methods: Bayesian seasonal negative-binomial influenza forecasts},
+ pdfauthor={Fanny Bergstrom},pdfsubject={bergstrom-bayesNB, version 1.0.0}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{15pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=4pt,topsep=4pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Bayesian influenza forecasts}
+\fancyhead[R]{\small\color{muted}Version 1.0.0}
+\fancyfoot[L]{\small\color{muted}Mathematical methods}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SE}{\mathrm{SE}}
+\newcommand{\ddays}{\operatorname{days}}
+\newcommand{\mae}{\operatorname{MAE}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\numberwithin{equation}{section}
+
+\begin{document}
+\thispagestyle{plain}
+{\color{muted}\small MODEL METHODS \quad\textbar\quad BAYESIAN COUNT REGRESSION}\par
+\vspace{5pt}
+{\LARGE\bfseries\color{ink}Bayesian seasonal negative-binomial\par
+autoregression for influenza forecasting}\par
+\vspace{7pt}
+{\large Fanny Bergstr\"om}\par
+{\small Model identifier: \code{bergstrom-bayesNB}\quad Version: 1.0.0\quad 15 November 2026}
+\vspace{7pt}
+
+We model weekly laboratory-confirmed influenza counts in Sweden,
+Region Sk\r{a}ne and V\"astra G\"otaland using Bayesian negative-binomial regression.
+A separate direct model is fitted for each location and each of four forecast
+lead times. Recent counts and growth describe the epidemic trajectory; annual
+harmonics and calendar terms describe its seasonal context. Regional forecasts
+also use national counts and growth. Regression coefficients and dispersion
+are inferred jointly, using R and Stan.
+
+\section{Forecast target and observation model}
+\subsection{Weekly indexing and available information}
+Let $Y_{\ell,t}\in\{0,1,2,\ldots\}$ be the reported count for location
+$\ell\in\mathcal L=\{\text{SE},\text{SE-M},\text{SE-O}\}$ in the ISO week ending on
+Sunday $d_t$. The index $t$ denotes the last permitted observed week. For a Sunday
+reference date $R$, we define
+\begin{equation*}
+ R=d_t+7\ \text{days},\qquad
+ d_{t+h}=R+7(h-1)\ \text{days},\qquad h\in\{1,2,3,4\}.
+\end{equation*}
+The hub's horizon $H\in\{0,1,2,3\}$ is therefore $H=h-1$. Observed predictors
+and training targets after $d_t=R-7$ days are excluded. Future calendar dates are
+known in advance and may enter as target-week predictors.
+
+Counts marked \code{available} are used, including observed zeros. Suppressed
+or otherwise unavailable counts are treated as missing, and weeks
+are retained on their actual calendar grid.
+
+\subsection{Negative-binomial parameterisation}
+For a fixed location and lead time, we use the conditional working model
+\begin{equation*}
+ Y_{\ell,s+h}\mid\boldsymbol\beta_{\ell,h},\alpha_{\ell,h},\mathbf x_{\ell,s,h}
+ \sim\operatorname{NB2}(\mu_{\ell,s,h},\alpha_{\ell,h}),
+\end{equation*}
+with conditional moments
+\begin{equation*}
+ \E[Y\mid\mu,\alpha]=\mu,\qquad
+ \Var(Y\mid\mu,\alpha)=\mu+\alpha\mu^2.
+\end{equation*}
+The dispersion $\alpha_{\ell,h}>0$ is inferred separately for each task.
+Stan uses the equivalent precision $\phi=1/\alpha$:
+\begin{equation*}
+ p(y\mid\mu,\alpha)=
+ \frac{\Gamma(y+\phi)}{\Gamma(\phi)\Gamma(y+1)}
+ \left(\frac{\phi}{\phi+\mu}\right)^\phi
+ \left(\frac{\mu}{\phi+\mu}\right)^y.
+\end{equation*}
+\section{Autoregressive, seasonal and national predictors}
+\subsection{Recent level and growth}
+We define the transformed count and average log-growth features by
+\begin{align*}
+ L_{\ell,s}&=\log(1+Y_{\ell,s}),\\
+ g_{k,\ell,s}&=\frac{L_{\ell,s}-L_{\ell,s-k}}{k},
+       &&k\in\{1,2,4\}.
+\end{align*}
+The required count lags are $0,1,2,4$. The design matrix, including the
+intercept, must have full column rank.
+
+\subsection{Annual harmonics and growth interactions}
+Let $d_0$ be 1 January 2000 and let $\ddays(d-d_0)$ be the integer difference
+in calendar days. The seasonal phase is evaluated at the \emph{target} date:
+\begin{equation*}
+ \phi_{s,h}=\frac{2\pi\,\ddays(d_{s+h}-d_0)}{365.2425}.
+\end{equation*}
+The common nine-component block, including its intercept, is
+\begin{equation*}
+\begin{split}
+\mathbf b_{\ell,s,h}=\big(&1,L_{\ell,s},g_{1,\ell,s},g_{2,\ell,s},
+ g_{4,\ell,s},\\[-2pt]
+ &\sin\phi_{s,h},\cos\phi_{s,h},
+ \sin(2\phi_{s,h}),\cos(2\phi_{s,h})\big)^\top.
+\end{split}
+\end{equation*}
+Four additional interactions allow the fitted effect of growth to vary with
+the current level and season:
+\begin{equation*}
+\mathbf q_{\ell,s,h}=\big(
+ g_{2,\ell,s}L_{\ell,s},\;
+ g_{4,\ell,s}L_{\ell,s},\;
+ g_{2,\ell,s}\sin\phi_{s,h},\;
+ g_{2,\ell,s}\cos\phi_{s,h}\big)^\top.
+\end{equation*}
+
+\subsection{National information for regional forecasts}
+For $\ell\ne\SE$, four features based on the national series are appended:
+\begin{equation*}
+ \mathbf n_{\ell,s}=\big(
+  g_{1,\SE,s},\;
+  g_{4,\SE,s},\;
+  g_{2,\ell,s}-g_{2,\SE,s},\;
+  L_{\ell,s}-L_{\SE,s}\big)^\top.
+\end{equation*}
+The last feature is a log-count contrast,
+$\log\{(1+Y_{\ell,s})/(1+Y_{\SE,s})\}$.
+\section{Calendar predictors and complete feature vectors}
+For a Sunday $d$, define its reporting week as
+$\mathcal W(d)=\{d-6,d-5,\ldots,d\}$, with differences measured in days.
+Let $\mathsf E_y$ denote Gregorian Easter Sunday in year $y$, and define
+\begin{align*}
+ c_1(d)&=\frac1{7}\sum_{u\in\mathcal W(d)}
+  \ind\{u\text{ falls on 24--31 December or 1--6 January}\},\\
+ c_2(d)&=\ind\{\mathcal W(d)\text{ contains 25 December}\},\\
+ c_3(d)&=\ind\{\mathcal W(d)\text{ contains 1 January}\},\\
+ c_4(d)&=\frac1{7}\sum_{u\in\mathcal W(d)}
+  \ind\{-2\le\ddays(u-\mathsf E_{\operatorname{year}(u)})\le1\}.
+\end{align*}
+The Easter window therefore covers Good Friday through Easter Monday. Define
+\begin{equation*}
+ \mathbf c(d)=(c_1(d),c_2(d),c_3(d),c_4(d))^\top.
+\end{equation*}
+Both the latest observed week and the target week contribute calendar terms:
+\begin{equation*}
+ \mathbf k_{s,h}=\big(\mathbf c(d_s)^\top,
+                     \mathbf c(d_{s+h})^\top\big)^\top.
+\end{equation*}
+For $h=1$, the target New Year indicator equals the observed Christmas
+indicator because the two dates are exactly seven days apart. We omit the
+target New Year component of $\mathbf k_{s,1}$.
+
+The full raw feature vectors are constructed in the following order:
+\begin{equation*}
+\mathbf x_{\ell,s,h}=
+\begin{cases}
+ (\mathbf b_{\ell,s,h}^\top,\mathbf q_{\ell,s,h}^\top,
+           \mathbf k_{s,h}^\top)^\top,&\ell=\SE,\\[3pt]
+ (\mathbf b_{\ell,s,h}^\top,\mathbf q_{\ell,s,h}^\top,
+           \mathbf n_{\ell,s}^\top,\mathbf k_{s,h}^\top)^\top,&\ell\ne\SE.
+\end{cases}
+\end{equation*}
+For $h\ge2$, there are 21 components for Sweden and 25 for each region,
+including the intercept. For $h=1$, the respective dimensions are 20 and 24.
+We write $p_{\ell,h}=\dim(\mathbf x_{\ell,s,h})-1$ for the number of slopes.
+
+\section{Training examples and historical information}
+For a fit issued at cutoff $t$, the eligible training set is
+\begin{equation*}
+\begin{aligned}
+\mathcal I_{\ell,h}(t)=\{s:\;&s+h\le t,\quad Y_{\ell,s+h}\text{ available},\\
+ &\mathbf x_{\ell,s,h}\text{ complete from available observations}\}.
+\end{aligned}
+\end{equation*}
+Training examples are removed if a required count-predictor date or target
+date falls between 9 March 2020 and 30 June 2022, inclusive. This excludes the
+pandemic disruption period from estimation. The same retained rows are used
+to estimate standardisation parameters and the regression model.
+
+Every retained observation receives unit likelihood weight.
+
+\section{Mean structure, priors and posterior inference}
+\subsection{Training-only standardisation}
+For $n$ retained training examples and each non-intercept raw feature $j$, we compute
+\begin{align*}
+ m_j&=\frac1n\sum_s x_{s,j},\\
+ \sigma_j&=\max\left\{\sqrt{\frac1n\sum_s (x_{s,j}-m_j)^2},0.05\right\},\\
+ z_{s,0}&=1,\qquad z_{s,j}=\frac{x_{s,j}-m_j}{\sigma_j},\quad j\ge1.
+\end{align*}
+Centres and scales are fitted separately for each location, horizon and cutoff,
+then applied to the forecast covariates.
+
+\subsection{Log link and offset}
+For an eligible training origin $s$, we specify
+\begin{equation*}
+ \eta_{\ell,s,h}=L_{\ell,s}+\beta_{0,\ell,h}
+          +\sum_{j=1}^{p_{\ell,h}}z_{\ell,s,h,j}\beta_{j,\ell,h},
+ \qquad \mu_{\ell,s,h}=e^{\eta_{\ell,s,h}}.
+\end{equation*}
+Equivalently, $\mu=(1+Y_{\ell,s})\exp(\beta_0+\mathbf z^\top\boldsymbol\beta)$,
+where $\mathbf z$ denotes the non-intercept covariates. The log-level enters
+both the offset and the fitted linear predictor.
+
+\subsection{Regularising priors}
+For each location and horizon, independent priors are assigned:
+\begin{align*}
+ \beta_{0,\ell,h}&\sim\mathcal N(0,1^2),\\
+ \beta_{j,\ell,h}&\sim\mathcal N\!\left(0,\frac1{10}\right),
+       &&j=1,\ldots,p_{\ell,h},\\
+ \gamma_{\ell,h}=\log\alpha_{\ell,h}
+       &\sim\mathcal N\!\left(\log(0.1),1.5^2\right).
+\end{align*}
+Here $\mathcal N(m,v)$ uses the variance convention. The slope prior has
+standard deviation $1/\sqrt{10}$, shrinking effects on the standardised scale;
+the dispersion prior has median 0.1 and log-scale standard deviation 1.5.
+
+\subsection{Posterior density}
+Writing $\boldsymbol\vartheta=(\beta_0,\boldsymbol\beta,\gamma)$ for one task,
+we target
+\begin{equation*}
+ \pi(\boldsymbol\vartheta\mid\mathcal D_t)\ \propto\ 
+ p(\beta_0)p(\boldsymbol\beta)p(\gamma)
+ \prod_{s\in\mathcal I_{\ell,h}(t)}
+ p_{\rm NB2}\!\left(Y_{\ell,s+h}\mid e^{\eta_{\ell,s,h}},e^\gamma\right).
+\end{equation*}
+Inference uses $\gamma=\log\alpha$, with $\alpha=e^\gamma$ and
+$\phi=e^{-\gamma}$.
+
+The likelihood assumes conditional independence within each location/lead-time
+task. Neighbouring forecast origins can share epidemic shocks, so residual
+dependence and predictive coverage are examined by location and lead time.
+For $S$ posterior draws, the Pearson residual is
+\begin{equation*}
+ r_s=\frac{Y_{\ell,s+h}-S^{-1}\sum_m\mu_{\ell,s,h}^{(m)}}
+ {\sqrt{S^{-1}\sum_m[\mu_{\ell,s,h}^{(m)}+
+ \alpha_{\ell,h}^{(m)}(\mu_{\ell,s,h}^{(m)})^2]}}.
+\end{equation*}
+
+\subsection{Sampling and convergence checks}
+Posterior sampling uses Stan's adaptive Hamiltonian Monte Carlo with the
+no-U-turn sampler through CmdStanR. The default is four chains, each with 1,000 warmup iterations
+and 1,000 retained iterations, giving 4,000 posterior draws per fitted task.
+A failed sampling gate permits one retry with at least
+1,000 warmup and 2,000 retained iterations per chain.
+
+Before a forecast file is written, every fitted task must satisfy
+\begin{itemize}
+\item rank-normalised $\widehat R\le1.01$ for the coefficients, log-dispersion
+      and forecast mean;
+\item bulk and tail effective sample sizes of at least 400;
+\item no post-warmup divergences or maximum-tree-depth hits;
+\item minimum chain energy Bayesian fraction of missing information of 0.3.
+\end{itemize}
+Forecast generation stops if these checks fail after the retry.
+
+\section{Posterior mean forecasts and predictive intervals}
+For posterior draws $\boldsymbol\vartheta^{(m)}$, $m=1,\ldots,S$, we calculate
+\begin{align*}
+ \eta_{\ell,t,h}^{(m)}&=L_{\ell,t}+\beta_{0,\ell,h}^{(m)}
+        +\sum_j z_{\ell,t,h,j}\beta_{j,\ell,h}^{(m)},\\
+ \mu_{\ell,t,h}^{(m)}&=\exp\big(\eta_{\ell,t,h}^{(m)}\big),\\
+ \widehat Y_{\ell,t+h\mid t}&=\frac1S\sum_{m=1}^S\mu_{\ell,t,h}^{(m)}.
+\end{align*}
+The hub forecast is the posterior mean of the conditional mean. Each lead time
+is fitted directly using its corresponding training targets.
+
+For each posterior draw, a future count is also simulated:
+\begin{equation*}
+ Y_{\ell,t+h}^{\mathrm{rep},(m)}\sim
+ \operatorname{NB2}\!\left(\mu_{\ell,t,h}^{(m)},\alpha_{\ell,h}^{(m)}\right).
+\end{equation*}
+The predictive distribution is summarised using quantiles at probabilities
+0.025, 0.1, 0.25, 0.5, 0.75, 0.9 and 0.975. These provide central 50\%, 80\%
+and 95\% posterior predictive intervals. We separately report the same
+quantiles of $\mu^{(m)}$ as credible intervals for the conditional mean.
+The distinction follows the total-variance identity
+\begin{equation*}
+\begin{split}
+ \Var(Y_{\ell,t+h}\mid\mathcal D_t)
+ ={}&\E\!\left[\mu_{\ell,t,h}
+               +\alpha_{\ell,h}\mu_{\ell,t,h}^2\mid\mathcal D_t\right]\\
+ &+\Var(\mu_{\ell,t,h}\mid\mathcal D_t).
+\end{split}
+\end{equation*}
+The first term describes count variability; the second describes posterior
+uncertainty in the conditional mean.
+
+\subsection{Data gaps and fallback}
+At least 104 eligible training examples are required per task. If that
+minimum is not met, or the current feature vector is incomplete, we use
+$\widehat Y_{\ell,t+h\mid t}=Y_{\ell,t}$ as a persistence fallback. Missing
+current counts stop the round.
+
+\section{Model checking and evaluation}
+Prior predictive simulation examines the implied scale of future counts.
+Posterior predictive simulation compares replicated training counts with the
+observed mean, maximum and zero fraction, holding the lagged predictors fixed.
+
+\subsection{Predictive validation}
+Predictive validation uses rolling forecast origins, fitting
+only to training targets through the permitted cutoff. We report root mean
+squared error, mean absolute error and bias by location and lead time,
+and assess predictive interval coverage and sharpness. For a task set
+$\mathcal T$, we calculate
+\begin{align*}
+ \operatorname{RMSE}&=\sqrt{\frac1{|\mathcal T|}\sum_{i\in\mathcal T}(\widehat y_i-y_i)^2},\\
+ \operatorname{MAE}&=\frac1{|\mathcal T|}\sum_{i\in\mathcal T}|\widehat y_i-y_i|.
+\end{align*}
+RMSE is primary because squared-error loss is consistent for the predictive
+mean. MAE is also reported; absolute-error loss is consistent for the median.
+
+For each central predictive interval $[l_k,u_k]$ with noncoverage probability
+$a_k\in\{0.5,0.2,0.05\}$, we calculate
+\begin{equation*}
+ \operatorname{IS}_{a_k}(l_k,u_k;y)=u_k-l_k+
+ \frac2{a_k}(l_k-y)_++\frac2{a_k}(y-u_k)_+.
+\end{equation*}
+With predictive median $m$, the weighted interval score is
+\begin{equation*}
+ \operatorname{WIS}=\frac{0.5|y-m|+\sum_{k=1}^3(a_k/2)\operatorname{IS}_{a_k}}{3.5}.
+\end{equation*}
+Coverage and mean width are reported for 50\%, 80\% and 95\% predictive intervals.
+
+\subsection*{Supporting references}
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.6em]
+\item Stan Development Team. \emph{Negative-binomial-2 distributions and log-link
+GLM functions}. \url{https://mc-stan.org/docs/functions-reference/unbounded_discrete_distributions.html}.
+\item Stan Development Team. \emph{CmdStanR sampling interface}.
+\url{https://mc-stan.org/cmdstanr/reference/model-method-sample.html}.
+\item Stan Development Team. \emph{Diagnostics and warnings}.
+\url{https://mc-stan.org/learn-stan/diagnostics-warnings.html}.
+\end{enumerate}
+
+\end{document}

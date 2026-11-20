@@ -1,0 +1,16 @@
+[
+  {
+    "path": "model-output/bergstrom-bayesNB/2026-11-22-bergstrom-bayesNB.csv",
+    "model_id": "bergstrom-bayesNB",
+    "reference_date": "2026-11-22",
+    "status": "PASS",
+    "accepted_locations": [
+      "SE",
+      "SE-M",
+      "SE-O"
+    ],
+    "rejected_locations": [],
+    "findings": [],
+    "validator": "R project checks plus published hub R validator"
+  }
+]

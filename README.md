@@ -16,14 +16,14 @@ The [methods PDF](docs/negative_binomial_methods.pdf) and
 
 ## Latest forecast
 
-The [22 November 2026 forecast](model-output/bergstrom-bayesNB/2026-11-22-bergstrom-bayesNB.csv)
-uses observations through 15 November, released on 19 November 2026 at
-15:30:39 UTC: Sweden 210 cases, Skåne 25 and Västra Götaland 35.
-It covers the weeks ending 22 and 29 November and 6 and 13 December.
+The [29 November 2026 forecast](model-output/bergstrom-bayesNB/2026-11-29-bergstrom-bayesNB.csv)
+uses observations through 22 November, released on 26 November 2026 at
+16:48:37 UTC: Sweden 365 cases, Skåne 37 and Västra Götaland 31.
+It covers the weeks ending 29 November and 6, 13 and 20 December.
 All twelve fits passed the sampling gate, and the forecast passed the project
 and published hub checks, including data freshness and the submission deadline.
 Sampling diagnostics and uncertainty summaries are in
-[`reports/forecasts/2026-11-22/`](reports/forecasts/2026-11-22/).
+[`reports/forecasts/2026-11-29/`](reports/forecasts/2026-11-29/).
 
 ## Model
 
@@ -55,8 +55,8 @@ posterior 1.7.0, jsonlite 2.0.0, yaml 2.3.12 and digest 0.6.39.
 Rscript R/install_dependencies.R
 Rscript scripts/refresh_hub_data.R
 Rscript automation/select_round.R
-Rscript scripts/run_bayesian.R --reference-date 2026-11-22
-Rscript scripts/validate_submission.R model-output/bergstrom-bayesNB/2026-11-22-bergstrom-bayesNB.csv --source-data data/hub-live/target-data/time-series.csv --check-deadline
+Rscript scripts/run_bayesian.R --reference-date 2026-11-29
+Rscript scripts/validate_submission.R model-output/bergstrom-bayesNB/2026-11-29-bergstrom-bayesNB.csv --source-data data/hub-live/target-data/time-series.csv --check-deadline
 ```
 
 Without `--reference-date`, the upcoming Sunday is selected using Stockholm
@@ -149,6 +149,7 @@ Rscript scripts/validate_submission.R model-output/bergstrom-bayesNB/*.csv
 The included 33 historical forecast files are retrospective outputs from this
 model. The 15 November 2026 file uses observations through 8 November 2026.
 The 22 November 2026 file uses observations through 15 November 2026.
+The 29 November 2026 file uses observations through 22 November 2026.
 
 ## Documentation and repository
 
@@ -164,6 +165,6 @@ metadata before activation.
 
 Public inputs and their source hashes are recorded under `data/`. The
 retrospective snapshot is commit `24886e666c0e594a2b83c96823c809b0c48c8fe9`;
-the included live release is `4e7a07141d651b27b3cbf410262a41d75a9584b5`.
+the included live release is `47e8b8db9ef87c9090dcfd384c1286930b9e5dd1`.
 Code is GPL-3.0 and model forecasts are CC BY 4.0. Posterior draws, fit caches
 and compiled binaries are excluded from the publication package.

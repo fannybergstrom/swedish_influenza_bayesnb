@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "divergences": 0,
+  "max_treedepth_hits": 0,
+  "max_rhat": 1.0028804515810974,
+  "min_ess_bulk": 5147.2669208311308,
+  "min_ess_tail": 2800.1030531270617,
+  "min_ebfmi": 0.88497348538192899,
+  "attempt": 1,
+  "warmup": 1000,
+  "samples": 1000
+}

@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/philipgerlee/swedish_forecasting_hub",
   "snapshot_commit": "24886e666c0e594a2b83c96823c809b0c48c8fe9",
-  "live_commit": "47e8b8db9ef87c9090dcfd384c1286930b9e5dd1",
+  "live_commit": "bf4f8f5ebb9f07bc1aec956055ed776ebf370373",
   "history_source": "retrospective-data/2025-2026/rounds/2026-05-17.csv",
   "files": [
     {
@@ -18,11 +18,11 @@
     },
     {
       "path": "data/hub-live/provenance.json",
-      "sha256": "70ce16359988d712854c77e12d75ac31017061ec9e41bd7ffe750871491a6cd5"
+      "sha256": "3c514a329d0fc9cbded484857fec882f3af928e5518cc0a7de3e090cbc940ffa"
     },
     {
       "path": "data/hub-live/target-data/time-series.csv",
-      "sha256": "23f414e3c477f46b6524e8f036599868d7becb9050b86240bc7e880888b54bad"
+      "sha256": "4f52ee8631c0b41ec3f6d51e5b6ddb24d127ff430b349ceb95ff7cc47bfad039"
     },
     {
       "path": "data/hub-snapshot/.snapshot-commit",

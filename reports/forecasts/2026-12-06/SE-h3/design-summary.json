@@ -1,0 +1,6 @@
+{
+  "n": 420,
+  "p": 20,
+  "feature_names": ["level", "g1", "g2", "g4", "sin1", "cos1", "sin2", "cos2", "g2_level", "g4_level", "g2_sin1", "g2_cos1", "observed_winter", "observed_christmas", "observed_new_year", "observed_easter", "target_winter", "target_christmas", "target_new_year", "target_easter"],
+  "target_range": ["2016-01-31", "2026-11-29"]
+}

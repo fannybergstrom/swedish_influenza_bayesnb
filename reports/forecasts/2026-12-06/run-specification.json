@@ -1,0 +1,54 @@
+{
+  "model_id": "bergstrom-bayesNB",
+  "version": "1.0.0",
+  "reference_date": "2026-12-06",
+  "cutoff": "2026-11-29",
+  "priors": {
+    "intercept_sd": 1,
+    "beta_sd": 0.31622776601683794,
+    "log_alpha_mean": -2.3025850929940455,
+    "log_alpha_sd": 1.5
+  },
+  "sampler": {
+    "chains": 4,
+    "warmup": 1000,
+    "samples": 1000,
+    "seed": 20261111
+  },
+  "input_md5": {
+    "data/history/history-through-2026-05-10.csv": "9eb0764a36e97a71a8fcf8bd10062418",
+    "data/hub-live/target-data/time-series.csv": "88afa4327c88abe8fe85787e44bfb43d"
+  },
+  "source_md5": {
+    "R/bayesian_model.R": "03f4dc778c314d331de467a9aa1aa9d3",
+    "R/bayesian_fitting.R": "d510062c1465f42661c6c009cba604e3",
+    "stan/seasonal_nb.stan": "401a860b657288781684e79d51dc361c",
+    "scripts/run_bayesian.R": "aeb98498a3495807957f669aad801dbc"
+  },
+  "status": "completed locally",
+  "validation": {
+    "path": "model-output/bergstrom-bayesNB/2026-12-06-bergstrom-bayesNB.csv",
+    "model_id": "bergstrom-bayesNB",
+    "reference_date": "2026-12-06",
+    "status": "PASS",
+    "accepted_locations": [
+      "SE",
+      "SE-M",
+      "SE-O"
+    ],
+    "rejected_locations": [],
+    "findings": [],
+    "validator": "R project checks plus published hub R validator"
+  },
+  "submission_file": "model-output/bergstrom-bayesNB/2026-12-06-bergstrom-bayesNB.csv",
+  "forecast_file": "model-output/bergstrom-bayesNB/2026-12-06-bergstrom-bayesNB.csv",
+  "complete_round": true,
+  "runtime": {
+    "R": "R version 4.5.2 (2025-10-31)",
+    "cmdstanr": "0.9.0",
+    "cmdstan": "2.37.0"
+  },
+  "data_release_commit": "bf4f8f5ebb9f07bc1aec956055ed776ebf370373",
+  "data_provenance": "data/hub-live/provenance.json",
+  "forecast_sha256": "4dc74c5bdd1c3bfae52fbc1d25d20b00e91d5a0097abf1f7dc87df37febc7bd6"
+}

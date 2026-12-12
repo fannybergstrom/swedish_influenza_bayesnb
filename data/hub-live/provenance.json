@@ -1,27 +1,27 @@
 {
   "repository": "philipgerlee/swedish_forecasting_hub",
-  "commit": "bf4f8f5ebb9f07bc1aec956055ed776ebf370373",
-  "retrieved_at": "2026-12-03T15:44:21Z",
-  "latest_observation": "2026-11-29",
+  "commit": "1fc36a00ea95a28d42abe96048f0506c1d8aff2e",
+  "retrieved_at": "2026-12-12T13:38:09Z",
+  "latest_observation": "2026-12-06",
   "files": [
     {
       "path": "target-data/time-series.csv",
-      "url": "https://raw.githubusercontent.com/philipgerlee/swedish_forecasting_hub/bf4f8f5ebb9f07bc1aec956055ed776ebf370373/target-data/time-series.csv",
-      "sha256": "4f52ee8631c0b41ec3f6d51e5b6ddb24d127ff430b349ceb95ff7cc47bfad039"
+      "url": "https://raw.githubusercontent.com/philipgerlee/swedish_forecasting_hub/1fc36a00ea95a28d42abe96048f0506c1d8aff2e/target-data/time-series.csv",
+      "sha256": "2a246f1527a57b5815fb4cabf49164c592cc078487ff12c903c4f7e45173c6c0"
     },
     {
       "path": "hub-config/admin.json",
-      "url": "https://raw.githubusercontent.com/philipgerlee/swedish_forecasting_hub/bf4f8f5ebb9f07bc1aec956055ed776ebf370373/hub-config/admin.json",
+      "url": "https://raw.githubusercontent.com/philipgerlee/swedish_forecasting_hub/1fc36a00ea95a28d42abe96048f0506c1d8aff2e/hub-config/admin.json",
       "sha256": "ec5fa220d51662b8a865e50b97aee1b0bb72ae179aa94728def5217409ce1c8f"
     },
     {
       "path": "hub-config/model-metadata-schema.json",
-      "url": "https://raw.githubusercontent.com/philipgerlee/swedish_forecasting_hub/bf4f8f5ebb9f07bc1aec956055ed776ebf370373/hub-config/model-metadata-schema.json",
+      "url": "https://raw.githubusercontent.com/philipgerlee/swedish_forecasting_hub/1fc36a00ea95a28d42abe96048f0506c1d8aff2e/hub-config/model-metadata-schema.json",
       "sha256": "3b46d0ab4af3c65d6cb18302851711fa62b9c873bc86da6046f07344cd348637"
     },
     {
       "path": "submission-tools/validate_submission.R",
-      "url": "https://raw.githubusercontent.com/philipgerlee/swedish_forecasting_hub/bf4f8f5ebb9f07bc1aec956055ed776ebf370373/submission-tools/validate_submission.R",
+      "url": "https://raw.githubusercontent.com/philipgerlee/swedish_forecasting_hub/1fc36a00ea95a28d42abe96048f0506c1d8aff2e/submission-tools/validate_submission.R",
       "sha256": "06ea368ef17f842e6a59772efbe40508089bf0e5ab5de39842ccd39519b34600"
     }
   ]
